@@ -93,7 +93,7 @@ in
 	programs.rofi = { # configuration
 		enable = true;
 		theme = inputs.self + "/dotfiles/rofi/zen-rofi.rasi";
-		extraConfig = {
+		settings = {
 			show-icons = true;
 			modes = "drun,actions:${config.home.homeDirectory}/.config/rofi/scripts/actions.sh,ssh,filebrowser,recursivebrowser";
 		};
@@ -308,18 +308,18 @@ in
 		enable = true;
 		colorScheme = "dark";
 		theme = {
-			name = "Nightfox-Grey-Dark-Compact-Carbonfox";
-			package = pkgs.nightfox-gtk-theme.override {
-				themeVariants = [ "grey" ];
-				colorVariants = [ "dark" ];
-				sizeVariants = [ "compact" ];
-				tweakVariants = [ "carbonfox" "black" "macos" ];
+			name = "Colloid-Grey-Dark";
+			package = pkgs.colloid-gtk-theme.override {
+				themeVariants = ["grey"];
+				colorVariants = ["dark"];
+				tweaks = ["black" "rimless"];
 			};
 		};
 		iconTheme = {
 			name = "WhiteSur-dark";
 			package = pkgs.whitesur-icon-theme;
 		};
+		gtk4.theme = config.gtk.theme;
 		gtk3.bookmarks = [
 			"file://${config.home.homeDirectory}/Downloads"
 			"file://${config.home.homeDirectory}/Desktop"
@@ -342,6 +342,7 @@ in
 	};
 	
 	home.pointerCursor = {
+		enable = true;
 		gtk.enable = true;
 		x11.enable = true; 
 		name = "WhiteSur-cursors";
@@ -352,7 +353,7 @@ in
 	# qt theme (follows gtk)
 	qt = {
 		enable = true;
-		platformTheme.name = "gtk";
+		platformTheme.name = "gtk3";
 		style.name = "gtk";
 	};
 }

@@ -30,7 +30,10 @@
 		
 		nautilus
 			ffmpegthumbnailer
-			papers	
+			papers
+		
+		# display icons correctly in browser filepicker
+		whitesur-icon-theme
 
 		zathura
 		typst
