@@ -24,6 +24,8 @@
 			"https://letterboxd.com"
 			"https://serializd.com"
 			"https://bunpro.jp"
+			"https://photos.ente.com"
+			"https://ente.com"
 
 			"https://duckduckgo.com"
 			"https://duck.ai"
