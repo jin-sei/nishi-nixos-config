@@ -42,39 +42,59 @@
 
 		};
 	};
-	
+
 	# fastfetch
 	programs.fastfetch = {
 		enable = true;
 		settings = {
 			logo = {
 				source = "OSX";
-				padding = {right=5;left=3;};
+				padding = { right = 5; left = 3; };
 			};
 			display = {
 				color = "blue";
 				separator = ": ";
-				key = {width=14;};
+				key = { width = 14; };
 			};
 			modules = [
 				"title"
-       				{
+				{
 					type = "separator";
 					string = "─";
 				}
-       				"os"
-       				"kernel"
-       				"packages"
-       				"shell"
-       				"wm"
-       				"host"
-       				"cpu"
-       				"gpu"
-       				"memory"
-       				"disk"
-       				"terminal"
-       				"break"
-       				"colors"	
+				"os"
+				"kernel"
+				"packages"
+				"shell"
+				{
+					type = "wm";
+					key = "WM";
+				}
+				"host"
+				{
+					type = "cpu";
+					format = "{name~0,17} {name~27,29}{?freq-max} @ {freq-max}{?}";
+				}
+				{
+					type = "gpu";
+					key = "GPU 1";
+					hideType = "integrated";
+					format = "{vendor} {name~0,-9}{?frequency} @ {frequency}{?}";
+				}
+				{
+					type = "gpu";
+					key = "GPU 2";
+					hideType = "discrete";
+					format = "{vendor} {name}{?frequency} @ {frequency}{?}";
+				}
+				"memory"
+				{
+					type = "disk";
+					format = "{size-used} / {size-total} ({size-percentage})";
+				}
+				"terminal"
+				"break"
+				"colors"
 			];
 		};
 	};
